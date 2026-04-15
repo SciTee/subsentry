@@ -7,8 +7,8 @@ import type { BillingInterval, Category, Subscription } from '../types'
 export function toMonthly(amount: number, interval: BillingInterval): number {
   switch (interval) {
     case 'weekly':
-      // roughly four weeks in a month
-      return amount * 4
+      // 52 weeks spread over 12 months, not a naive 4 weeks/month
+      return (amount * 52) / 12
     case 'monthly':
       return amount
     case 'quarterly':

@@ -31,6 +31,11 @@ describe('toMonthly', () => {
     expect(toMonthly(9.99, 'monthly')).toBe(9.99)
   })
 
+  it('spreads weekly amounts over 52/12 weeks per month', () => {
+    expect(toMonthly(12, 'weekly')).toBe(52)
+    expect(toMonthly(10, 'weekly')).toBeCloseTo(43.333, 3)
+  })
+
   it('splits quarterly amounts across three months', () => {
     expect(toMonthly(30, 'quarterly')).toBe(10)
   })
