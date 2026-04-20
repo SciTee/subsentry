@@ -28,3 +28,44 @@ export function getDB(): Promise<IDBPDatabase<SubSentryDB>> {
   }
   return dbPromise
 }
+
+/** All stored subscriptions, sorted by name for a stable order. */
+export async function listSubscriptions(): Promise<Subscription[]> {
+  const db = await getDB()
+  const all = await db.getAll('subscriptions')
+  return all.sort((a, b) => a.name.localeCompare(b.name))
+}
+
+export async function getSubscription(
+  id: string,
+): Promise<Subscription | undefined> {
+  const db = await getDB()
+  return db.get('subscriptions', id)
+}
+
+/** Insert or update a subscription (keyed by id). */
+export async function putSubscription(sub: Subscription): Promise<void> {
+  const db = await getDB()
+  await db.put('subscriptions', sub)
+}
+
+export async function removeSubscription(id: string): Promise<void> {
+  const db = await getDB()
+  await db.delete('subscriptions', id)
+}
+
+/** Replace the whole store in a single transaction. */
+export async function replaceAll(subs: Subscription[]): Promise<void> {
+  const db = await getDB()
+  const tx = db.transaction('subscriptions', 'readwrite')
+  await tx.store.clear()
+  for (const sub of subs) {
+    await tx.store.put(sub)
+  }
+  await tx.done
+}
+
+export async function clearAll(): Promise<void> {
+  const db = await getDB()
+  await db.clear('subscriptions')
+}
