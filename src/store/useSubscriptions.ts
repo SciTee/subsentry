@@ -1,5 +1,4 @@
 import { create } from 'zustand'
-import { v4 as uuid } from 'uuid'
 import type { Subscription } from '../types'
 import * as db from './db'
 
@@ -41,7 +40,7 @@ export const useSubscriptions = create<SubscriptionState>((set, get) => ({
   async add(input) {
     const sub: Subscription = {
       ...input,
-      id: uuid(),
+      id: crypto.randomUUID(),
       createdAt: nowISO(),
       updatedAt: nowISO(),
     }
