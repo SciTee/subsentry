@@ -20,6 +20,11 @@ const field =
 
 const label = 'block text-sm font-medium text-slate-700 dark:text-slate-300'
 
+function Err({ message }: { message?: string }) {
+  if (!message) return null
+  return <p className="mt-1 text-xs text-red-600 dark:text-red-400">{message}</p>
+}
+
 function blankForm(initial?: Subscription | null) {
   return {
     name: initial?.name ?? '',
@@ -36,8 +41,28 @@ function blankForm(initial?: Subscription | null) {
   }
 }
 
+type Errors = Partial<Record<keyof ReturnType<typeof blankForm>, string>>
+
+function validate(form: ReturnType<typeof blankForm>): Errors {
+  const errors: Errors = {}
+  if (!form.name.trim()) errors.name = 'Name is required'
+  const amount = Number(form.amount)
+  if (!form.amount || Number.isNaN(amount) || amount <= 0) {
+    errors.amount = 'Enter an amount greater than 0'
+  }
+  if (!form.startDate) errors.startDate = 'Start date is required'
+  if (form.endDate && form.startDate && form.endDate < form.startDate) {
+    errors.endDate = 'Contract end cannot be before the start date'
+  }
+  if (Number(form.cancellationPeriodDays) < 0) {
+    errors.cancellationPeriodDays = 'Notice period cannot be negative'
+  }
+  return errors
+}
+
 export function SubscriptionForm({ initial, onSubmit, onCancel }: Props) {
   const [form, setForm] = useState(() => blankForm(initial))
+  const [errors, setErrors] = useState<Errors>({})
 
   function set<K extends keyof typeof form>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }))
@@ -45,6 +70,9 @@ export function SubscriptionForm({ initial, onSubmit, onCancel }: Props) {
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
+    const found = validate(form)
+    setErrors(found)
+    if (Object.keys(found).length > 0) return
     onSubmit({
       name: form.name.trim(),
       amount: Number(form.amount),
@@ -71,6 +99,7 @@ export function SubscriptionForm({ initial, onSubmit, onCancel }: Props) {
           onChange={(e) => set('name', e.target.value)}
           placeholder="Netflix"
         />
+        <Err message={errors.name} />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -87,6 +116,7 @@ export function SubscriptionForm({ initial, onSubmit, onCancel }: Props) {
             onChange={(e) => set('amount', e.target.value)}
             placeholder="9.99"
           />
+          <Err message={errors.amount} />
         </div>
         <div>
           <label className={label} htmlFor="currency">
@@ -156,6 +186,7 @@ export function SubscriptionForm({ initial, onSubmit, onCancel }: Props) {
             value={form.startDate}
             onChange={(e) => set('startDate', e.target.value)}
           />
+          <Err message={errors.startDate} />
         </div>
         <div>
           <label className={label} htmlFor="endDate">
@@ -168,6 +199,7 @@ export function SubscriptionForm({ initial, onSubmit, onCancel }: Props) {
             value={form.endDate}
             onChange={(e) => set('endDate', e.target.value)}
           />
+          <Err message={errors.endDate} />
         </div>
       </div>
 
@@ -182,6 +214,7 @@ export function SubscriptionForm({ initial, onSubmit, onCancel }: Props) {
           value={form.cancellationPeriodDays}
           onChange={(e) => set('cancellationPeriodDays', e.target.value)}
         />
+        <Err message={errors.cancellationPeriodDays} />
       </div>
 
       <div>
