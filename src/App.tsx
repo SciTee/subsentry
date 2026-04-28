@@ -3,9 +3,12 @@ import type { Subscription } from './types'
 import { useSubscriptions } from './store/useSubscriptions'
 import { SubscriptionForm } from './components/SubscriptionForm'
 import { SubscriptionList } from './components/SubscriptionList'
+import { EmptyState } from './components/EmptyState'
+import { EXAMPLE_SUBSCRIPTIONS } from './lib/examples'
 
 function App() {
-  const { subscriptions, hydrate, add, update, remove } = useSubscriptions()
+  const { subscriptions, hydrated, hydrate, add, update, remove } =
+    useSubscriptions()
   const [editing, setEditing] = useState<Subscription | null>(null)
   const [showForm, setShowForm] = useState(false)
 
@@ -34,6 +37,14 @@ function App() {
     setShowForm(false)
     setEditing(null)
   }
+
+  async function loadExamples() {
+    for (const example of EXAMPLE_SUBSCRIPTIONS) {
+      await add(example)
+    }
+  }
+
+  const isEmpty = hydrated && subscriptions.length === 0
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
@@ -68,11 +79,15 @@ function App() {
         </section>
       )}
 
-      <SubscriptionList
-        subscriptions={subscriptions}
-        onEdit={openEdit}
-        onDelete={remove}
-      />
+      {isEmpty && !showForm ? (
+        <EmptyState onAdd={openCreate} onLoadExamples={loadExamples} />
+      ) : (
+        <SubscriptionList
+          subscriptions={subscriptions}
+          onEdit={openEdit}
+          onDelete={remove}
+        />
+      )}
     </main>
   )
 }

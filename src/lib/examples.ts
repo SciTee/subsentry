@@ -1,0 +1,66 @@
+import type { SubscriptionInput } from '../store/useSubscriptions'
+
+// A handful of realistic entries so the app isn't empty on first run. Loaded
+// only when the user explicitly asks for them.
+export const EXAMPLE_SUBSCRIPTIONS: SubscriptionInput[] = [
+  {
+    name: 'Netflix',
+    amount: 17.99,
+    currency: 'EUR',
+    interval: 'monthly',
+    startDate: '2024-03-01',
+    endDate: null,
+    cancellationPeriodDays: 0,
+    category: 'streaming',
+  },
+  {
+    name: 'Spotify',
+    amount: 10.99,
+    currency: 'EUR',
+    interval: 'monthly',
+    startDate: '2023-11-15',
+    endDate: null,
+    cancellationPeriodDays: 0,
+    category: 'streaming',
+  },
+  {
+    name: 'iCloud+',
+    amount: 2.99,
+    currency: 'EUR',
+    interval: 'monthly',
+    startDate: '2024-01-01',
+    endDate: null,
+    cancellationPeriodDays: 0,
+    category: 'software',
+  },
+  {
+    name: 'Gym membership',
+    amount: 39.9,
+    currency: 'EUR',
+    interval: 'monthly',
+    startDate: '2025-01-01',
+    endDate: '2026-12-31',
+    cancellationPeriodDays: 90,
+    category: 'fitness',
+  },
+  {
+    name: 'Car insurance',
+    amount: 540,
+    currency: 'EUR',
+    interval: 'yearly',
+    startDate: '2024-06-01',
+    endDate: '2026-05-31',
+    cancellationPeriodDays: 30,
+    category: 'insurance',
+  },
+  {
+    name: 'Mobile plan',
+    amount: 24.99,
+    currency: 'EUR',
+    interval: 'monthly',
+    startDate: '2024-09-01',
+    endDate: '2026-08-31',
+    cancellationPeriodDays: 30,
+    category: 'mobile',
+  },
+]
