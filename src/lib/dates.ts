@@ -40,6 +40,17 @@ export function daysUntil(dateISO: string, from: Date = new Date()): number {
 }
 
 /**
+ * Whether the subscription is currently running: it has started and its
+ * contract (if any) has not ended yet.
+ */
+export function isActive(sub: Subscription, on: Date = new Date()): boolean {
+  const today = toISODay(on)
+  if (sub.startDate > today) return false
+  if (sub.endDate && sub.endDate < today) return false
+  return true
+}
+
+/**
  * The next time this subscription is charged on or after `from`, starting from
  * its startDate and stepping forward by its interval.
  */
