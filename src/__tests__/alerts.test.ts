@@ -55,6 +55,17 @@ describe('buildAlerts', () => {
     expect(info[0].severity).toBe('info')
   })
 
+  it('still alerts on the very last day (0 days left)', () => {
+    // Deadline is today: end 2026-06-04 minus 30 days notice = 2026-05-05.
+    const alerts = buildAlerts(
+      [sub({ id: 'd', endDate: '2026-06-04', cancellationPeriodDays: 30 })],
+      FROM,
+    )
+    const cancellation = alerts.find((a) => a.kind === 'cancellation')
+    expect(cancellation?.daysUntil).toBe(0)
+    expect(cancellation?.severity).toBe('critical')
+  })
+
   it('produces nothing for open-ended subscriptions', () => {
     expect(buildAlerts([sub({ endDate: null })], FROM)).toHaveLength(0)
   })

@@ -19,7 +19,8 @@ export interface Alert {
 }
 
 function withinWindow(days: number): boolean {
-  return days > 0 && days <= ALERT_WINDOW_DAYS
+  // 0 means the deadline is today — that's exactly when the warning matters.
+  return days >= 0 && days <= ALERT_WINDOW_DAYS
 }
 
 function severityFor(days: number): AlertSeverity {
