@@ -5,6 +5,7 @@ import { SubscriptionForm } from '../components/SubscriptionForm'
 import { SubscriptionList } from '../components/SubscriptionList'
 import { SummaryCards } from '../components/SummaryCards'
 import { CategoryChart } from '../components/CategoryChart'
+import { UpcomingAlerts } from '../components/UpcomingAlerts'
 import { EmptyState } from '../components/EmptyState'
 import { EXAMPLE_SUBSCRIPTIONS } from '../lib/examples'
 
@@ -80,6 +81,7 @@ export function Dashboard() {
           <SummaryCards subscriptions={subscriptions} />
           <div className="grid gap-6 lg:grid-cols-2">
             <CategoryChart subscriptions={subscriptions} />
+            <UpcomingAlerts subscriptions={subscriptions} />
           </div>
           <SubscriptionList
             subscriptions={subscriptions}
