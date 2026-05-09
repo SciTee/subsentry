@@ -75,5 +75,6 @@ export function buildAlerts(
     }
   }
 
-  return alerts
+  // Most urgent first, so the soonest deadline is always at the top.
+  return alerts.sort((a, b) => a.daysUntil - b.daysUntil)
 }

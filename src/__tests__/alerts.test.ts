@@ -69,4 +69,16 @@ describe('buildAlerts', () => {
   it('produces nothing for open-ended subscriptions', () => {
     expect(buildAlerts([sub({ endDate: null })], FROM)).toHaveLength(0)
   })
+
+  it('orders alerts by urgency, soonest first', () => {
+    const alerts = buildAlerts(
+      [
+        sub({ id: 'far', endDate: '2026-05-25' }),
+        sub({ id: 'near', endDate: '2026-05-08' }),
+        sub({ id: 'mid', endDate: '2026-05-20' }),
+      ],
+      FROM,
+    )
+    expect(alerts.map((a) => a.daysUntil)).toEqual([3, 15, 20])
+  })
 })
