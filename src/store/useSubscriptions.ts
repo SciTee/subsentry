@@ -18,6 +18,8 @@ interface SubscriptionState {
   remove: (id: string) => Promise<void>
   /** Replace the entire collection (used by JSON import). */
   replaceAll: (subs: Subscription[]) => Promise<void>
+  /** Merge imported subscriptions in, with imported entries winning on id. */
+  merge: (subs: Subscription[]) => Promise<void>
 }
 
 function nowISO(): string {
@@ -73,5 +75,15 @@ export const useSubscriptions = create<SubscriptionState>((set, get) => ({
   async replaceAll(subs) {
     await db.replaceAll(subs)
     set({ subscriptions: sortByName(subs) })
+  },
+
+  async merge(subs) {
+    const byId = new Map(get().subscriptions.map((s) => [s.id, s]))
+    for (const sub of subs) {
+      byId.set(sub.id, sub)
+    }
+    const merged = [...byId.values()]
+    await db.replaceAll(merged)
+    set({ subscriptions: sortByName(merged) })
   },
 }))
