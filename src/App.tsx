@@ -1,5 +1,6 @@
 import { Dashboard } from './pages/Dashboard'
 import { ImportExport } from './components/ImportExport'
+import { ThemeToggle } from './components/ThemeToggle'
 
 function App() {
   return (
@@ -11,7 +12,10 @@ function App() {
             Keep track of your subscriptions.
           </p>
         </div>
-        <ImportExport />
+        <div className="flex items-start gap-2">
+          <ThemeToggle />
+          <ImportExport />
+        </div>
       </header>
       <Dashboard />
     </main>
