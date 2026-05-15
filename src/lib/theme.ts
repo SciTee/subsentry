@@ -3,10 +3,7 @@ export type Theme = 'light' | 'dark'
 const STORAGE_KEY = 'subsentry-theme'
 
 export function getStoredTheme(): Theme {
-  const stored = localStorage.getItem(STORAGE_KEY)
-  if (stored === 'light') return 'light'
-  // Default everyone to dark — it just looks better.
-  return 'dark'
+  return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'
 }
 
 export function applyTheme(theme: Theme): void {
