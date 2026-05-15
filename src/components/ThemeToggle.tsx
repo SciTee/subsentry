@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { applyTheme, getStoredTheme, type Theme } from '../lib/theme'
+import { applyTheme, getPreferredTheme, type Theme } from '../lib/theme'
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => getStoredTheme())
+  const [theme, setTheme] = useState<Theme>(() => getPreferredTheme())
 
   function toggle() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
