@@ -89,6 +89,10 @@ The export is a single JSON file you fully own:
 }
 ```
 
+`cancellationPeriodDays` is the notice period in days you have to observe
+before the contract end to cancel in time; `0` means it can be cancelled any
+time and `endDate` may be `null` for open-ended subscriptions.
+
 On import the file is validated entry by entry; a malformed file is rejected
 with a message pointing at the offending subscription rather than failing
 silently.
