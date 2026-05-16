@@ -14,6 +14,10 @@ shows you the total monthly and yearly burden, breaks spending down by category,
 and warns you in advance when a contract is about to renew or a cancellation
 window is closing.
 
+**[▶ Live demo](https://scitee.github.io/subsentry/)**
+
+![SubSentry dashboard](docs/screenshot.svg)
+
 ## Privacy: everything stays on your device
 
 SubSentry is **local-first**. There is no backend, no account, no sign-up and no
