@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520" font-family="Inter, system-ui, sans-serif">
+  <rect width="880" height="520" rx="12" fill="#020617"/>
+  <!-- header -->
+  <text x="32" y="52" fill="#f1f5f9" font-size="26" font-weight="700">SubSentry</text>
+  <text x="32" y="76" fill="#94a3b8" font-size="13">Keep track of your subscriptions.</text>
+  <rect x="700" y="34" width="64" height="30" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="716" y="54" fill="#cbd5e1" font-size="12">🌙 Dark</text>
+  <rect x="772" y="34" width="76" height="30" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="784" y="54" fill="#cbd5e1" font-size="12">Export</text>
+
+  <!-- summary cards -->
+  <g>
+    <rect x="32" y="104" width="264" height="84" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="48" y="132" fill="#94a3b8" font-size="12">Per month</text>
+    <text x="48" y="164" fill="#f8fafc" font-size="24" font-weight="700">€96.85</text>
+
+    <rect x="308" y="104" width="264" height="84" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="324" y="132" fill="#94a3b8" font-size="12">Per year</text>
+    <text x="324" y="164" fill="#f8fafc" font-size="24" font-weight="700">€1,162.20</text>
+
+    <rect x="584" y="104" width="264" height="84" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="600" y="132" fill="#94a3b8" font-size="12">Active subscriptions</text>
+    <text x="600" y="164" fill="#f8fafc" font-size="24" font-weight="700">6</text>
+  </g>
+
+  <!-- chart -->
+  <rect x="32" y="204" width="408" height="200" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="48" y="230" fill="#94a3b8" font-size="12">Monthly spend by category</text>
+  <g transform="translate(150 312)">
+    <circle r="60" fill="none" stroke="#ef4444" stroke-width="28" stroke-dasharray="120 257" transform="rotate(-90)"/>
+    <circle r="60" fill="none" stroke="#3b82f6" stroke-width="28" stroke-dasharray="70 307" transform="rotate(85)"/>
+    <circle r="60" fill="none" stroke="#8b5cf6" stroke-width="28" stroke-dasharray="55 322" transform="rotate(185)"/>
+    <circle r="60" fill="none" stroke="#f59e0b" stroke-width="28" stroke-dasharray="40 337" transform="rotate(255)"/>
+  </g>
+  <g font-size="12" fill="#cbd5e1">
+    <rect x="270" y="250" width="10" height="10" fill="#ef4444"/><text x="288" y="259">Streaming</text>
+    <rect x="270" y="274" width="10" height="10" fill="#3b82f6"/><text x="288" y="283">Software</text>
+    <rect x="270" y="298" width="10" height="10" fill="#8b5cf6"/><text x="288" y="307">Fitness</text>
+    <rect x="270" y="322" width="10" height="10" fill="#f59e0b"/><text x="288" y="331">Mobile</text>
+  </g>
+
+  <!-- alerts -->
+  <rect x="452" y="204" width="396" height="200" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="468" y="230" fill="#94a3b8" font-size="12">Upcoming deadlines</text>
+  <rect x="468" y="244" width="364" height="40" rx="6" fill="#450a0a" stroke="#7f1d1d"/>
+  <text x="482" y="269" fill="#fca5a5" font-size="12">Car insurance — cancellation deadline in 2 days (2026-05-01)</text>
+  <rect x="468" y="292" width="364" height="40" rx="6" fill="#451a03" stroke="#78350f"/>
+  <text x="482" y="317" fill="#fcd34d" font-size="12">Gym membership — cancellation deadline in 6 days (2026-05-05)</text>
+  <rect x="468" y="340" width="364" height="40" rx="6" fill="#172554" stroke="#1e3a8a"/>
+  <text x="482" y="365" fill="#93c5fd" font-size="12">Mobile plan — contract ends in 24 days (2026-08-31)</text>
+
+  <!-- list -->
+  <rect x="32" y="420" width="408" height="72" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="48" y="448" fill="#f8fafc" font-size="14" font-weight="600">Netflix</text>
+  <text x="48" y="470" fill="#64748b" font-size="11">Streaming · €17.99 / monthly</text>
+  <rect x="452" y="420" width="396" height="72" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="468" y="448" fill="#f8fafc" font-size="14" font-weight="600">Spotify</text>
+  <text x="468" y="470" fill="#64748b" font-size="11">Streaming · €10.99 / monthly</text>
+</svg>
